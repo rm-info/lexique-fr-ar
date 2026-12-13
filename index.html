@@ -138,7 +138,7 @@ const DATA = window.DATA || [];
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const nz = s => String(s).normalize('NFD')
+const nz = s => String(s).replace(/[٠-٩]/g, d => d.charCodeAt(0) - 1632).normalize('NFD')
   .replace(/[̀-ًͯ-ٰٟـ]/g, '')
   .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه')
   .toLowerCase().replace(/[ʿʾ'’`«»\-.,;:!?()\/…]/g, ' ')
@@ -160,7 +160,7 @@ const flat = o => [o.ar, o.tr, o.lit, o.note, o.alias, ...(o.v || []).flat(), ..
 DATA.forEach(d => d.idx = nz([d.fr, d.cat, ...d.o.map(flat)].join(' ')));
 
 $('#list').innerHTML = DATA.map(d => `<article class="card" id="${esc(d.id)}">
-  <div class="head"><h2>${esc(d.fr)}</h2><span>${esc(d.cat)} · ${d.o.length} formule${d.o.length > 1 ? 's' : ''}</span></div>
+  <div class="head"><h2>${esc(d.fr)}</h2><span>${esc(d.cat)} · ${d.o.length} ${esc(d.unit || 'formule')}${d.o.length > 1 ? 's' : ''}</span></div>
   ${d.o.map(o => opt(o)).join('')}
 </article>`).join('');
 

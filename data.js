@@ -1,8 +1,9 @@
 /* ===== Données : une entrée = une carte =====
+   ar = terme arabe affiché sur la carte repliée (sinon la 1re option)
    o = options : ar, tr (transcription), lit (sens littéral), note, alias (orthographes courantes),
    v = variantes [libellé, arabe, transcription], r = réponses (même structure). */
 window.DATA = [
-{id:'bonjour', fr:'Bonjour', cat:'Salutations', o:[
+{id:'bonjour', ar:'السَّلَامُ عَلَيْكُمْ', fr:'Bonjour', cat:'Salutations', o:[
   {ar:'السَّلَامُ عَلَيْكُمْ', tr:'as-salāmu ʿalaykum', lit:'« Que la paix soit sur vous »',
    note:'La salutation universelle, à toute heure. La forme en ‑kum (vous) s\'emploie aussi pour une seule personne, par politesse.',
    alias:'salam alikoum aleykoum salamalekoum salam alaykoum',
@@ -32,7 +33,7 @@ window.DATA = [
    r:[{ar:'أَهْلًا بِكَ', tr:'ahlan bika', lit:'« Bienvenue à toi »',
        v:[['À une femme','أَهْلًا بِكِ','ahlan biki'],['À plusieurs','أَهْلًا بِكُمْ','ahlan bikum']]}]}
 ]},
-{id:'au-revoir', fr:'Au revoir', cat:'Salutations', o:[
+{id:'au-revoir', ar:'مَعَ السَّلَامَةِ', fr:'Au revoir', cat:'Salutations', o:[
   {ar:'مَعَ السَّلَامَةِ', tr:'maʿa s-salāma', lit:'« Avec la sécurité » (pars sain et sauf)', note:'Le plus courant.',
    alias:'ma3a salama maa salama massalama ma salama beslama',
    r:[{ar:'مَعَ السَّلَامَةِ', tr:'maʿa s-salāma', lit:'On répond souvent la même chose'},
@@ -55,7 +56,7 @@ window.DATA = [
   {ar:'وَدَاعًا', tr:'wadāʿan', lit:'« Adieu »', note:'Définitif ou solennel — à éviter pour un simple au revoir.',
    alias:'wadaan wada3an adieu'}
 ]},
-{id:'merci', fr:'Merci', cat:'Politesse', o:[
+{id:'merci', ar:'شُكْرًا', fr:'Merci', cat:'Politesse', o:[
   {ar:'شُكْرًا', tr:'shukran', lit:'« (Par) remerciement »', alias:'choukran chokran shokran',
    r:[{ar:'عَفْوًا', tr:'ʿafwan', lit:'« Pardon » → de rien', alias:'afwan 3afwan de rien'},
       {ar:'الْعَفْوُ', tr:'al-ʿafw', lit:'« Le pardon » → de rien', alias:'el afou al afw de rien'},
@@ -77,7 +78,7 @@ window.DATA = [
    r:[{ar:'وَإِيَّاكَ', tr:'wa-iyyāka', lit:'« Et toi de même »', alias:'wa iyyak waiyak',
        v:[['À une femme','وَإِيَّاكِ','wa-iyyāki'],['À plusieurs','وَإِيَّاكُمْ','wa-iyyākum']]}]}
 ]},
-{id:'s-il-vous-plait', fr:'S\'il vous plaît', cat:'Politesse', o:[
+{id:'s-il-vous-plait', ar:'مِنْ فَضْلِكَ', fr:'S\'il vous plaît', cat:'Politesse', o:[
   {ar:'مِنْ فَضْلِكَ', tr:'min faḍlika', lit:'« De ta bonté »', note:'Pour demander quelque chose.',
    alias:'min fadlak min fadlik mn fadlek stp svp s il te plait',
    v:[['À une femme','مِنْ فَضْلِكِ','min faḍliki'],['À plusieurs / vouvoiement','مِنْ فَضْلِكُمْ','min faḍlikum']]},
@@ -91,7 +92,7 @@ window.DATA = [
    alias:'tfadal tafaddal tfaddal je vous en prie tenez entrez',
    v:[['À une femme','تَفَضَّلِي','tafaḍḍalī'],['À plusieurs','تَفَضَّلُوا','tafaḍḍalū']]}
 ]},
-{id:'comment-ca-va', fr:'Comment ça va ?', cat:'Conversation', o:[
+{id:'comment-ca-va', ar:'كَيْفَ حَالُكَ؟', fr:'Comment ça va ?', cat:'Conversation', o:[
   {ar:'كَيْفَ حَالُكَ؟', tr:'kayfa ḥāluka?', lit:'« Comment est ton état ? »',
    alias:'kifak kif halak kayf halak kaifa haluka ca va comment allez-vous',
    v:[['À une femme','كَيْفَ حَالُكِ؟','kayfa ḥāluki?'],['À plusieurs / vouvoiement','كَيْفَ حَالُكُمْ؟','kayfa ḥālukum?']],
@@ -109,7 +110,7 @@ window.DATA = [
    v:[['À une femme','هَلْ أَنْتِ بِخَيْرٍ؟','hal anti bi-khayr?'],['À plusieurs','هَلْ أَنْتُمْ بِخَيْرٍ؟','hal antum bi-khayr?']],
    r:[{ar:'نَعَمْ، أَنَا بِخَيْرٍ', tr:'naʿam, anā bi-khayr', lit:'« Oui, je vais bien »', alias:'naam'}]}
 ]},
-{id:'combien-ca-coute', fr:'Combien ça coûte ?', cat:'Achats', o:[
+{id:'combien-ca-coute', ar:'بِكَمْ هَذَا؟', fr:'Combien ça coûte ?', cat:'Achats', o:[
   {ar:'بِكَمْ هَذَا؟', tr:'bi-kam hādhā?', lit:'« À combien ceci ? »', note:'Le plus simple et le plus courant.',
    alias:'bikam hada bkam hadha prix c est combien',
    v:[['Objet féminin','بِكَمْ هَذِهِ؟','bi-kam hādhihi?']],
@@ -127,7 +128,7 @@ window.DATA = [
   {ar:'هَلْ يُمْكِنُ تَخْفِيضُ السِّعْرِ؟', tr:'hal yumkinu takhfīḍu s-siʿr?', lit:'« Est-il possible de baisser le prix ? »',
    alias:'takhfid reduction remise negocier baisser le prix'}
 ]},
-{id:'nombres', fr:'Nombres et chiffres', cat:'Nombres', unit:'rubrique', o:[
+{id:'nombres', ar:'الْأَعْدَادُ', fr:'Nombres et chiffres', cat:'Nombres', unit:'rubrique', o:[
   {ar:'مِنْ صِفْرٍ إِلَى عَشَرَةٍ', tr:'min ṣifr ilā ʿashara', lit:'De 0 à 10',
    note:'Formes pour compter, et devant un nom masculin. Les chiffres « arabes orientaux » (Moyen-Orient) s\'écrivent de gauche à droite, même dans un texte arabe ; au Maghreb on utilise 0123456789.',
    alias:'chiffres compter un deux trois quatre cinq six sept huit neuf dix zero wahid ithnan thalatha arba3a khamsa sitta sab3a thamania tis3a 3ashra',

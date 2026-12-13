@@ -1,0 +1,16 @@
+{
+  "name": "Lexique français – arabe",
+  "short_name": "Lexique FR-AR",
+  "description": "Aide-mémoire français – arabe littéraire vocalisé, avec recherche dans les deux langues.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#2438c9",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

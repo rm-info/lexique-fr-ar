@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lexique français – arabe</title>
+<meta name="claude:search" content="Aide-mémoire français – arabe littéraire sous forme de cartes : chaque mot ou expression française à gauche, l'arabe entièrement vocalisé à droite, avec transcription, sens littéral, variantes féminin/pluriel et réponses d'usage. Une barre de recherche filtre en français, en arabe (avec ou sans voyelles) ou en phonétique. Lexique, glossaire, cheatsheet de langue.">
+<meta name="theme-color" content="#2438c9">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Lexique FR-AR">
+<style>
+@font-face{font-family:Amiri;font-weight:400;font-display:swap;src:url(fonts/amiri-arabic-400-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Amiri;font-weight:700;font-display:swap;src:url(fonts/amiri-arabic-700-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Figtree;font-weight:400;font-display:swap;src:url(fonts/figtree-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2212,U+FEFF,U+FFFD}
+@font-face{font-family:Figtree;font-weight:400;font-display:swap;src:url(fonts/figtree-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+A720-A7FF}
+@font-face{font-family:Figtree;font-weight:400;font-style:italic;font-display:swap;src:url(fonts/figtree-latin-400-italic.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2212,U+FEFF,U+FFFD}
+@font-face{font-family:Figtree;font-weight:400;font-style:italic;font-display:swap;src:url(fonts/figtree-latin-ext-400-italic.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+A720-A7FF}
+@font-face{font-family:Figtree;font-weight:600;font-display:swap;src:url(fonts/figtree-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2212,U+FEFF,U+FFFD}
+@font-face{font-family:Figtree;font-weight:600;font-display:swap;src:url(fonts/figtree-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+A720-A7FF}
+@font-face{font-family:Figtree;font-weight:800;font-display:swap;src:url(fonts/figtree-latin-800-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2212,U+FEFF,U+FFFD}
+@font-face{font-family:Figtree;font-weight:800;font-display:swap;src:url(fonts/figtree-latin-ext-800-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+A720-A7FF}
+
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0f1d);--ink:light-dark(#15161f,#eceefb);--mute:light-dark(#5b5e6e,#a6aac4);--line:light-dark(#e3e4ee,#2a2d48);--card:light-dark(#ffffff,#15172d);--band:light-dark(#2438c9,#1a2590);--tint:light-dark(#eef0fe,#1d2146);--acc:light-dark(#c2410c,#ff9a5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+[lang=ar]{font-family:Amiri,"Noto Naskh Arabic","Traditional Arabic",serif}
+.wrap{max-width:920px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--band);color:#fff;overflow:hidden}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding-block:28px 22px}
+@media(max-width:600px){header .wrap{padding-block:18px 16px}header p{font-size:15px}}
+h1{font-weight:800;font-size:clamp(30px,6vw,46px);line-height:1.05;margin:0}
+header p{margin:8px 0 0;opacity:.85;max-width:46ch}
+.deco{font-size:clamp(54px,13vw,104px);line-height:1;opacity:.95;margin:0}
+</style>
+<header>
+  <div class="wrap">
+    <div>
+      <h1>Lexique français – arabe</h1>
+      <p>Arabe littéraire vocalisé, avec transcription, sens littéral, variantes et réponses d'usage.</p>
+    </div>
+    <p class="deco" lang="ar" dir="rtl" aria-hidden="true">مَرْحَبًا</p>
+  </div>
+</header>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;gap:10px;align-items:center;padding-block:12px}
+.search{flex:1;display:flex;align-items:center;border:2px solid var(--line);border-radius:12px;background:var(--card);padding-inline:12px}
+.search:focus-within{border-color:var(--band)}
+.search svg{flex:none;color:var(--mute)}
+#q{flex:1;border:0;background:none;color:inherit;font:inherit;font-size:17px;padding:11px 10px;outline:none}
+#q::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+#clear{border:0;background:none;color:var(--mute);font:inherit;font-size:22px;width:44px;height:44px;cursor:pointer;display:none}
+#count{color:var(--mute);font-size:14px;white-space:nowrap}
+</style>
+<div class="bar">
+  <div class="wrap">
+    <label class="search" for="q">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="merci, شكرا, shukran…" autocomplete="off" aria-label="Rechercher en français, en arabe ou en phonétique">
+      <button id="clear" type="button" aria-label="Effacer">×</button>
+    </label>
+    <span id="count"></span>
+  </div>
+</div>
+
+<style>
+main{padding-block:20px 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:20px;overflow:hidden}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:16px 18px 10px;border-bottom:1px solid var(--line)}
+.head h2{margin:0;font-size:28px;font-weight:800;line-height:1.1}
+.head span{color:var(--mute);font-size:14px}
+.opt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 16px;padding:16px 18px;border-bottom:1px solid var(--line)}
+.opt:last-child{border-bottom:0}
+.lit{margin:0;font-weight:600;font-size:17px}
+.tr{margin:2px 0 0;font-style:italic;color:var(--mute)}
+.note{margin:6px 0 0;font-size:14px;color:var(--mute)}
+.arc{display:flex;justify-content:flex-end;align-items:flex-start}
+button.ar{border:0;background:none;color:inherit;cursor:pointer;padding:0 0 0 4px;text-align:right;font-size:clamp(25px,5vw,32px);line-height:1.7;display:inline-flex;align-items:center;gap:8px;border-radius:8px}
+button.ar svg{flex:none;color:var(--band);opacity:.75;width:18px;height:18px}
+:root[data-theme=dark] button.ar svg{color:#9aa6ff}
+button.ar:focus-visible{outline:2px solid var(--band);outline-offset:2px}
+.sm{font-size:21px!important;line-height:1.6!important}
+.rows{grid-column:1/-1;margin:10px 0 0;padding:0;list-style:none}
+.rows li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center;padding:4px 0;border-top:1px dashed var(--line)}
+.rows li .arc{justify-content:flex-end}
+.lab{font-size:14px}.lab b{font-weight:600}.lab i{color:var(--mute)}
+.rep{grid-column:1/-1;margin-top:12px;background:var(--tint);border-radius:12px;padding:10px 14px}
+.rep>p{margin:0 0 4px;font-size:13px;font-weight:600;color:var(--acc)}
+.rep .opt{padding:6px 0;border:0}
+.rep .opt+.opt{border-top:1px dashed var(--line)}
+.rep .rows li{border-color:color-mix(in srgb,var(--line) 70%,transparent)}
+#empty{display:none;text-align:center;color:var(--mute);padding:40px 0}
+@media(max-width:600px){.head h2{font-size:24px}.opt{padding:14px}.rows li{gap:10px}}
+</style>
+<main class="wrap">
+  <div id="list"></div>
+  <p id="empty">Rien trouvé. Dis-moi le mot, je l'ajoute.</p>
+</main>
+
+<style>
+footer{border-top:1px solid var(--line);margin-top:16px;padding-block:20px 40px;color:var(--mute);font-size:14px}
+footer h3{color:var(--ink);font-size:16px;margin:0 0 8px}
+footer dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:0 0 14px}
+footer dt{font-style:italic;color:var(--ink);font-weight:600}footer dd{margin:0}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw}
+#toast.on{opacity:1}
+</style>
+<footer class="wrap">
+  <h3>Lire la transcription</h3>
+  <dl>
+    <dt>ʿ</dt><dd>ʿayn ع — son guttural, gorge serrée</dd>
+    <dt>ʾ</dt><dd>hamza ء — coup de glotte (comme dans « oh‑oh »)</dd>
+    <dt>ḥ</dt><dd>ح — h soufflé fort du fond de la gorge</dd>
+    <dt>kh</dt><dd>خ — comme la jota espagnole</dd>
+    <dt>sh</dt><dd>ش — « ch » français</dd>
+    <dt>ṣ ḍ ṭ</dt><dd>ص ض ط — consonnes emphatiques, prononcées « lourdes »</dd>
+    <dt>ā ī ū</dt><dd>voyelles longues</dd>
+  </dl>
+  <p>Forme principale au masculin singulier, sauf mention. Transcription « à la pause » (sans la voyelle finale). Touche un texte arabe pour l'écouter (voix de l'appareil).</p>
+</footer>
+<div id="toast" role="status"></div>
+
+<script src="data.js"></script>
+<script>
+{
+const DATA = window.DATA || [];
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nz = s => String(s).normalize('NFD')
+  .replace(/[̀-ًͯ-ٰٟـ]/g, '')
+  .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه')
+  .toLowerCase().replace(/[ʿʾ'’`«»\-.,;:!?()\/…]/g, ' ')
+  .replace(/ou/g, 'u').replace(/ch/g, 'sh').replace(/dj/g, 'j')
+  .replace(/\s+/g, ' ').trim();
+
+const ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+const arBtn = (t, sm) => `<button class="ar${sm ? ' sm' : ''}" lang="ar" dir="rtl" type="button" title="Écouter">${esc(t)}${sm ? '' : ICON}</button>`;
+const rows = v => v && v.length ? `<ul class="rows">${v.map(([l, a, t]) =>
+  `<li><span class="lab"><b>${esc(l)}</b><br><i>${esc(t)}</i></span><span class="arc">${arBtn(a, 1)}</span></li>`).join('')}</ul>` : '';
+const opt = (o, isRep) => `<div class="opt">
+  <div><p class="lit">${esc(o.lit)}</p><p class="tr">${esc(o.tr)}</p>${o.note ? `<p class="note">${esc(o.note)}</p>` : ''}</div>
+  <div class="arc">${arBtn(o.ar, isRep)}</div>
+  ${rows(o.v)}
+  ${o.r ? `<div class="rep"><p>Réponse${o.r.length > 1 ? 's' : ''}</p>${o.r.map(r => opt(r, 1)).join('')}</div>` : ''}
+</div>`;
+
+const flat = o => [o.ar, o.tr, o.lit, o.note, o.alias, ...(o.v || []).flat(), ...(o.r || []).map(flat)].join(' ');
+DATA.forEach(d => d.idx = nz([d.fr, d.cat, ...d.o.map(flat)].join(' ')));
+
+$('#list').innerHTML = DATA.map(d => `<article class="card" id="${esc(d.id)}">
+  <div class="head"><h2>${esc(d.fr)}</h2><span>${esc(d.cat)} · ${d.o.length} formule${d.o.length > 1 ? 's' : ''}</span></div>
+  ${d.o.map(o => opt(o)).join('')}
+</article>`).join('');
+
+const cards = [...document.querySelectorAll('.card')];
+const q = $('#q'), clear = $('#clear');
+function filter() {
+  const words = nz(q.value).split(' ').filter(Boolean);
+  let n = 0;
+  DATA.forEach((d, i) => { const ok = words.every(w => d.idx.includes(w)); cards[i].hidden = !ok; if (ok) n++; });
+  $('#count').textContent = `${n} carte${n > 1 ? 's' : ''}`;
+  $('#empty').style.display = n ? 'none' : 'block';
+  clear.style.display = q.value ? 'block' : 'none';
+}
+q.addEventListener('input', filter);
+clear.addEventListener('click', () => { q.value = ''; filter(); q.focus(); });
+document.addEventListener('keydown', e => { if (e.key === '/' && document.activeElement !== q) { e.preventDefault(); q.focus(); } });
+filter();
+
+let voice = null, warned = false, tt;
+const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2600); };
+const pick = () => { try { voice = speechSynthesis.getVoices().find(v => /^ar/i.test(v.lang)) || null; } catch (e) {} };
+if ('speechSynthesis' in window) { pick(); speechSynthesis.onvoiceschanged = pick; }
+$('#list').addEventListener('click', e => {
+  const b = e.target.closest('button.ar'); if (!b) return;
+  try {
+    if (!('speechSynthesis' in window)) return toast('Lecture audio indisponible sur cet appareil');
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(b.textContent.trim());
+    u.lang = voice ? voice.lang : 'ar-SA'; if (voice) u.voice = voice; u.rate = .8;
+    speechSynthesis.speak(u);
+    if (!voice && !warned) { warned = true; toast('Aucune voix arabe détectée : installe-la dans les réglages de synthèse vocale'); }
+  } catch (err) { toast('Lecture audio refusée'); }
+});
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>

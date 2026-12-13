@@ -168,10 +168,13 @@ DATA.forEach(d => d.idx = nz([d.fr, d.ar, d.cat, ...d.o.map(flat)].join(' ')));
 const CHEV = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
 $('#list').innerHTML = DATA.map(d => `<details class="card" id="${esc(d.id)}">
   <summary class="head"><div><h2>${esc(d.fr)}</h2><span class="meta">${esc(d.cat)} · ${d.o.length} ${esc(d.unit || 'formule')}${d.o.length > 1 ? 's' : ''}</span></div><span class="arc">${arBtn(d.ar || d.o[0].ar, 1)}</span>${CHEV}</summary>
-  ${d.o.map(o => opt(o)).join('')}
 </details>`).join('');
 
+/* Le contenu d'une carte n'est construit qu'à sa première ouverture : la page reste légère quel que soit le nombre de cartes. */
 const cards = [...document.querySelectorAll('.card')];
+cards.forEach((c, i) => c.addEventListener('toggle', () => {
+  if (c.open && !c.dataset.built) { c.insertAdjacentHTML('beforeend', DATA[i].o.map(o => opt(o)).join('')); c.dataset.built = 1; }
+}));
 const q = $('#q'), clear = $('#clear');
 function filter() {
   const words = nz(q.value).split(' ').filter(Boolean);

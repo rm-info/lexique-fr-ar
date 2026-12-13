@@ -27,6 +27,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+bdi[lang=ar]{font-size:1.15em}
 [lang=ar]{font-family:Amiri,"Noto Naskh Arabic","Traditional Arabic",serif}
 .wrap{max-width:920px;margin:0 auto;padding:0 16px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -151,12 +152,14 @@ const nz = s => String(s).replace(/[٠-٩]/g, d => d.charCodeAt(0) - 1632).norma
   .replace(/ou/g, 'u').replace(/ch/g, 'sh').replace(/dj/g, 'j')
   .replace(/\s+/g, ' ').trim();
 
+/* Isole chaque passage arabe dans un texte français pour que l'ordre d'affichage reste correct. */
+const mix = s => esc(s).replace(/[\u0600-\u06FF]+(?:[\s\u060C]+[\u0600-\u06FF]+)*/g, m => `<bdi lang="ar" dir="rtl">${m}</bdi>`);
 const ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
 const arBtn = (t, sm) => `<button class="ar${sm ? ' sm' : ''}" lang="ar" dir="rtl" type="button" title="Écouter">${esc(t)}${sm ? '' : ICON}</button>`;
 const rows = v => v && v.length ? `<ul class="rows">${v.map(([l, a, t]) =>
-  `<li><span class="lab"><b>${esc(l)}</b><br><i>${esc(t)}</i></span><span class="arc">${arBtn(a, 1)}</span></li>`).join('')}</ul>` : '';
+  `<li><span class="lab"><b>${mix(l)}</b><br><i>${esc(t)}</i></span><span class="arc">${arBtn(a, 1)}</span></li>`).join('')}</ul>` : '';
 const opt = (o, isRep) => `<div class="opt">
-  <div><p class="lit">${esc(o.lit)}</p><p class="tr">${esc(o.tr)}</p>${o.note ? `<p class="note">${esc(o.note)}</p>` : ''}</div>
+  <div><p class="lit">${mix(o.lit)}</p><p class="tr">${esc(o.tr)}</p>${o.note ? `<p class="note">${mix(o.note)}</p>` : ''}</div>
   <div class="arc">${arBtn(o.ar, isRep)}</div>
   ${rows(o.v)}
   ${o.r ? `<div class="rep"><p>Réponse${o.r.length > 1 ? 's' : ''}</p>${o.r.map(r => opt(r, 1)).join('')}</div>` : ''}
